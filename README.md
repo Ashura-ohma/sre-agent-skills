@@ -4,20 +4,24 @@
 
 [简体中文](README.zh-CN.md) · [Design & attribution](DESIGN.md) · [Evaluation suite](evals/README.md)
 
-This project is an early preview (v0.1.0). It uses the [Agent Skills specification](https://agentskills.io/specification), not a proprietary agent runtime. The skills guide decision-making; they do not grant credentials or enforce permissions.
+This project is an upstream-based preview (v0.2.0). It uses the [Agent Skills specification](https://agentskills.io/specification), not a proprietary agent runtime. The skills guide decision-making; they do not grant credentials or enforce permissions.
 
 ## Skills
 | Skill | Use it for |
 |---|---|
-| [sre-incident-triage](skills/sre-incident-triage/SKILL.md) | Investigate service degradation, errors, latency, saturation, or outages using read-only evidence and an incident timeline. |
-| [sre-kubernetes-diagnosis](skills/sre-kubernetes-diagnosis/SKILL.md) | Diagnose Kubernetes workload health, scheduling, readiness, restart, service routing, or resource pressure in an authorized namespace. |
-| [sre-observability-design](skills/sre-observability-design/SKILL.md) | Design or review Prometheus metrics, Grafana dashboards, SLOs, alerts, and telemetry coverage for service reliability. |
 | [sre-change-review](skills/sre-change-review/SKILL.md) | Plan and review a deployment, configuration rollout, migration, or rollback before production changes. |
 | [sre-cost-review](skills/sre-cost-review/SKILL.md) | Analyze cloud resource and observability costs using billing exports, usage metrics, and workload constraints. |
-| [sre-runbook](skills/sre-runbook/SKILL.md) | Create or update a concise operator runbook or service knowledge entry from verified documentation and authorized sanitized observations. |
+| [sre-handoff](skills/sre-handoff/SKILL.md) | Prepare a sanitized incident or operational-work handoff for another engineer or agent. |
+| [sre-incident-triage](skills/sre-incident-triage/SKILL.md) | Investigate service degradation, errors, latency, saturation, or outages using read-only evidence and an incident timeline. |
+| [sre-kubernetes-diagnosis](skills/sre-kubernetes-diagnosis/SKILL.md) | Diagnose authorized Kubernetes workload scheduling, readiness, restarts, service routing, storage and resource pressure. Review manifests and rollout health; do not apply changes. |
+| [sre-observability-design](skills/sre-observability-design/SKILL.md) | Design and review service metrics, logging, tracing, Prometheus alert rules, Grafana dashboards and capacity plans. Use for observability gaps, SLO signals, missing telemetry and alert noise. |
 | [sre-postmortem](skills/sre-postmortem/SKILL.md) | Write a blameless incident review and prioritize reliability follow-up after a service incident. |
+| [sre-runbook](skills/sre-runbook/SKILL.md) | Create or update a concise operator runbook or service knowledge entry from verified documentation and authorized sanitized observations. |
+| [sre-skill-authoring](skills/sre-skill-authoring/SKILL.md) | Create or improve SRE Agent Skills, knowledge pointers, and agent-facing operational instructions using concise triggers and staged references. |
+| [sre-slo-engineering](skills/sre-slo-engineering/SKILL.md) | Define SLIs/SLOs, error budgets and burn-rate policies for services, and review reliability objectives and toil priorities. |
+| [sre-verify](skills/sre-verify/SKILL.md) | Verify SRE changes, alert coverage, rollouts or incident recovery before claiming completion using fresh evidence. |
 | [sre-weekly-plan](skills/sre-weekly-plan/SKILL.md) | Prioritize a weekly SRE work plan from backlog, incident follow-ups, deadlines, reliability risks and available capacity. |
- 
+
 ## Install
 Inspect the source first. Copy the desired skill folder from `skills/` into the skills directory supported by your agent (for example `$CODEX_HOME/skills`, commonly `~/.codex/skills`, or `~/.claude/skills`). Keep the entire folder. Restart or reload if required by your client. No installation script, network access, or privileged credentials are required.
  
@@ -37,4 +41,4 @@ In a local sandbox with synthetic data, ask:
 Run `python -m unittest discover -s tests -v` with Python 3 and PyYAML installed. Structural tests are automated; the behavioral evaluation cases are provided for future controlled model comparisons, not claimed to be executed. No production integration is tested.
 
 ## License
-MIT. Original implementation inspired by [Matt Pocock's Skills](https://github.com/mattpocock/skills), [Superpowers](https://github.com/obra/superpowers), and [Jeffallan's Claude Skills](https://github.com/Jeffallan/claude-skills). See DESIGN.md.
+MIT. Includes adapted MIT-licensed material from [Matt Pocock's Skills](https://github.com/mattpocock/skills), [Superpowers](https://github.com/obra/superpowers), and [Jeffallan's Claude Skills](https://github.com/Jeffallan/claude-skills). See [DESIGN.md](DESIGN.md) and [UPSTREAM.json](UPSTREAM.json).

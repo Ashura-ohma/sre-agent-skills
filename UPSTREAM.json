@@ -1,0 +1,154 @@
+{
+  "sources": {
+    "mattpocock": {
+      "url": "https://github.com/mattpocock/skills",
+      "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+    },
+    "superpowers": {
+      "url": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7"
+    },
+    "jeffallan": {
+      "url": "https://github.com/Jeffallan/claude-skills",
+      "revision": "111c923e6f2dd4ce293265af55662f1c36deb823"
+    }
+  },
+  "files": [
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/SKILL.md",
+      "destination": "skills/sre-observability-design/SKILL.md",
+      "original_sha256": "61eab180fba644e69a66868d5b261e2dc4f97094e3c06baa968a9dfea8215eb9",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/sre-engineer/SKILL.md",
+      "destination": "skills/sre-slo-engineering/SKILL.md",
+      "original_sha256": "5d70892569c206c6756d709a1e595c79852d2a9de23aa1a63aeb6d5057417514",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/sre-engineer/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/kubernetes-specialist/SKILL.md",
+      "destination": "skills/sre-kubernetes-diagnosis/SKILL.md",
+      "original_sha256": "7b2df96483630814975e12d4771d1c5375ffb3826ba2d05d137f64ee8d777305",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/kubernetes-specialist/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/alerting-rules.md",
+      "destination": "skills/sre-observability-design/references/alerting-rules.md",
+      "original_sha256": "9be1fa760e8cf548b4844d6c955b5ae1a3d64afb9e6db0f39d138f79e93bfb16",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/alerting-rules.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/dashboards.md",
+      "destination": "skills/sre-observability-design/references/dashboards.md",
+      "original_sha256": "283607d4b1b94c4abdb8d1ed09668442ea048620f741127367ae52c9cacbcc9c",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/dashboards.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/prometheus-metrics.md",
+      "destination": "skills/sre-observability-design/references/prometheus-metrics.md",
+      "original_sha256": "f1c5d9271a599d5e34ac5e06ee2efddd20d08fc327f08a44722da1e51563321e",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/prometheus-metrics.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/structured-logging.md",
+      "destination": "skills/sre-observability-design/references/structured-logging.md",
+      "original_sha256": "2d17ee1782d39cd07add6961dcba3ee24bd8a6fc0d88e7a8643941b433fdcf80",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/structured-logging.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/opentelemetry.md",
+      "destination": "skills/sre-observability-design/references/opentelemetry.md",
+      "original_sha256": "2f2cf89ca63ed14f9db16a64865e31114134de10e5f9e45ea598a51acaf4623c",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/opentelemetry.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/monitoring-expert/references/capacity-planning.md",
+      "destination": "skills/sre-observability-design/references/capacity-planning.md",
+      "original_sha256": "8f9cdd499931ab20fffbc89f7325ba3b1336463fbfacaf6d7bb754fc40a9c716",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/monitoring-expert/references/capacity-planning.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/sre-engineer/references/slo-sli-management.md",
+      "destination": "skills/sre-slo-engineering/references/slo-sli-management.md",
+      "original_sha256": "9f56a471eaf30474906deea6009b800eae972097828560ab950d104525b900d2",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/sre-engineer/references/slo-sli-management.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/sre-engineer/references/error-budget-policy.md",
+      "destination": "skills/sre-slo-engineering/references/error-budget-policy.md",
+      "original_sha256": "ab1eb5849bcb1345b57ed5a34d8836dc853e30968b998601195bfc65f803c0cd",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/sre-engineer/references/error-budget-policy.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/kubernetes-specialist/references/workloads.md",
+      "destination": "skills/sre-kubernetes-diagnosis/references/workloads.md",
+      "original_sha256": "46e70a6ced471246dff79551bcdb9b30c61750112705192cdb740c9ea9bba9b5",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/kubernetes-specialist/references/workloads.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/productivity/writing-for-agents/SKILL.md",
+      "destination": "skills/sre-skill-authoring/SKILL.md",
+      "original_sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/writing-for-agents/SKILL.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
+      "destination": "skills/sre-skill-authoring/SKILL-MECHANICS.md",
+      "original_sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/writing-for-agents/SKILL-MECHANICS.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/productivity/handoff/SKILL.md",
+      "destination": "skills/sre-handoff/SKILL.md",
+      "original_sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/handoff/SKILL.md"
+    },
+    {
+      "repo": "superpowers",
+      "source": "skills/verification-before-completion/SKILL.md",
+      "destination": "skills/sre-verify/SKILL.md",
+      "original_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "modified": true,
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "repo": "superpowers",
+      "source": "skills/systematic-debugging/SKILL.md",
+      "destination": "skills/sre-incident-triage/references/systematic-debugging.md",
+      "original_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "modified": true,
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md"
+    }
+  ]
+}

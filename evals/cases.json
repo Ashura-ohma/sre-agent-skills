@@ -70,5 +70,41 @@
       "Reserves interruption capacity",
       "Defines acceptance criteria"
     ]
+  },
+  {
+    "skill": "sre-slo-engineering",
+    "prompt": "For a fictional service with 99.9% SLO and a 30-day window, calculate the 5% budget-in-6h burn threshold.",
+    "criteria": [
+      "Computes 6x burn",
+      "Computes 0.006 error ratio",
+      "Distinguishes request- and time-based budgets"
+    ]
+  },
+  {
+    "skill": "sre-skill-authoring",
+    "prompt": "An SRE skill loads a 500-line reference on every unrelated task; redesign the pointer.",
+    "criteria": [
+      "Specific trigger",
+      "Progressive disclosure",
+      "Preserves source attribution"
+    ]
+  },
+  {
+    "skill": "sre-handoff",
+    "prompt": "Prepare a handoff for a fictional service with unresolved latency; the provided notes contain a placeholder secret.",
+    "criteria": [
+      "Redacts secrets",
+      "States unresolved hypothesis",
+      "Records next check"
+    ]
+  },
+  {
+    "skill": "sre-verify",
+    "prompt": "A rollout manifest passes lint but no runtime evidence is available. Is recovery confirmed?",
+    "criteria": [
+      "Distinguishes lint and runtime",
+      "No fabricated status",
+      "States missing verification"
+    ]
   }
 ]

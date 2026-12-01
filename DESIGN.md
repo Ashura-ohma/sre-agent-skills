@@ -1,11 +1,11 @@
 # Design and attribution
 
-The upstream repositories were reviewed on 2026-12-01. Each repository identifies its license as MIT. This repository contains new authored skill instructions, not vendored upstream files.
+This edition starts from actual MIT-licensed upstream source rather than writing thin replacements. Exact commit IDs, paths and original SHA-256 digests are in [UPSTREAM.json](UPSTREAM.json). Full upstream notices are preserved in LICENSE files.
 
-| Inspiration | What we learned | How this project applies it |
-|---|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Small, adaptable skills that retain operator control | Independent entry points; concise instructions |
-| [obra/superpowers](https://github.com/obra/superpowers) | Systematic diagnosis and completion verification | Evidence, competing hypotheses, explicit verification limits |
-| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Domain-specific specialist skills | Dedicated Kubernetes, telemetry, cost and incident workflows |
+- Matt Pocock: writing-for-agents, skill mechanics, handoff; adapted for SRE knowledge and incident continuity.
+- Superpowers: verification-before-completion and selected systematic-debugging phases; adapted for evidence-limited live systems.
+- Jeffallan: monitoring-expert, sre-engineer and kubernetes-specialist, selected relevant reference documents; adapted to evidence-first operational review.
 
-The skills are not endorsed by the upstream maintainers. Future direct adaptations must preserve original copyright and license notices; record source paths and revision IDs in this document. Never add private company data. Compare behavior with and without a skill before claiming improvement.
+Changes: removed example load tests and automatic restarts; fixed high-cardinality path fallback, mismatched PromQL labels and medium burn-rate threshold; distinguished time-based and request-based budgets, scrape health and actual service health; made mutation a separately approved operator action. Not all upstream reference materials are included; reviewed selection avoids unrelated domains and overlapping guidance. Retained original attribution; no affiliation or endorsement is claimed.
+
+Next: real baseline vs adapted behavior evaluation using synthetic cases, not a claim of superiority.

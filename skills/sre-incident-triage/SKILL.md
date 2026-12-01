@@ -14,3 +14,5 @@ license: MIT
 6. Record UTC timestamps, source, scope, and confidence. Hand off unresolved questions and a next update time.
 
 Deliver: impact, observed evidence, likely causes, proposed next checks, mitigation options, and verification status.
+
+For ambiguous causes, read [pattern analysis and hypothesis testing](references/systematic-debugging.md).
