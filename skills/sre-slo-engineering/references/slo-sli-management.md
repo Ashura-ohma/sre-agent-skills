@@ -10,7 +10,7 @@ Service Level Indicators are quantitative measurements of service behavior.
 
 ```python
 # Availability SLI: Proportion of successful requests
-# Good events: HTTP 200-299, 4XX (client errors don't count against SLI)
+# Good events: explicitly define eligible HTTP statuses; 4xx may be user-visible failures
 # Total events: All requests
 
 def calculate_availability_sli(metrics):
@@ -19,7 +19,7 @@ def calculate_availability_sli(metrics):
     total_requests = metrics['total_requests']
 
     if total_requests == 0:
-        return 1.0  # No traffic = 100% available
+        return None  # No eligible requests: undefined, not healthy
 
     return successful_requests / total_requests
 
@@ -30,23 +30,23 @@ def calculate_availability_sli(metrics):
 ### Latency-Based SLIs
 
 ```python
-def calculate_latency_sli(latency_histogram, threshold_ms=500):
+def calculate_latency_sli(cumulative_buckets, threshold_ms=500):
     """Calculate latency SLI from histogram.
 
     Args:
-        latency_histogram: dict mapping latency buckets to request counts
+        cumulative_buckets: dict mapping upper bounds to cumulative counts; include float("inf")
         threshold_ms: latency threshold in milliseconds
 
     Returns:
-        float: Proportion of requests faster than threshold
+        float or None: fraction at or below threshold; unknown for no requests
     """
-    fast_requests = sum(
-        count for bucket, count in latency_histogram.items()
-        if bucket <= threshold_ms
-    )
-    total_requests = sum(latency_histogram.values())
-
-    return fast_requests / total_requests if total_requests > 0 else 1.0
+    if threshold_ms not in cumulative_buckets or float("inf") not in cumulative_buckets:
+        raise ValueError("Need an exact threshold bucket and +Inf bucket")
+    fast_requests = cumulative_buckets[threshold_ms]
+    total_requests = cumulative_buckets[float("inf")]
+    if not 0 <= fast_requests <= total_requests:
+        raise ValueError("Invalid cumulative bucket counts")
+    return fast_requests / total_requests if total_requests else None
 
 # Example: 99% of requests complete in <500ms
 # SLI = requests_under_500ms / total_requests
@@ -75,14 +75,13 @@ spec:
       window: 30d
 
     - name: latency
-      description: "Payment requests complete quickly"
+      description: "Payment requests complete within 500ms; verify an exact 0.5-second bucket"
       sli:
         metric: http_request_duration_seconds
         query: |
-          histogram_quantile(0.95,
-            sum(rate(http_request_duration_seconds_bucket{service="payment-api"}[30d]))
-            by (le)
-          ) < 0.5
+          sum(increase(http_request_duration_seconds_bucket{service="payment-api",le="0.5"}[30d]))
+          /
+          sum(increase(http_request_duration_seconds_count{service="payment-api"}[30d]))
       target: 0.99  # 99% of requests under 500ms
       window: 30d
 ```
@@ -175,7 +174,7 @@ class MultiWindowSLO:
             '30d': timedelta(days=30),
         }
 
-    def check_compliance(self, sli_values: Dict[str, float]) -> Dict[str, bool]:
+    def check_compliance(self, sli_values: Dict[str, float | None]) -> Dict[str, bool | None]:
         """Check if SLI meets target in each window.
 
         Args:
@@ -185,7 +184,7 @@ class MultiWindowSLO:
             Dict mapping window name to compliance boolean
         """
         return {
-            window: sli >= self.target
+            window: None if sli is None else sli >= self.target
             for window, sli in sli_values.items()
         }
 
@@ -195,6 +194,8 @@ class MultiWindowSLO:
         Burn rate > 1.0 means burning budget faster than sustainable.
         """
         error_budget = 1 - self.target
+        if current_sli is None:
+            return None
         current_error_rate = 1 - current_sli
 
         if error_budget == 0:

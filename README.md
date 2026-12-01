@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Design & attribution](DESIGN.md) · [Evaluation suite](evals/README.md)
 
-This project is an upstream-based preview (v0.2.0). It uses the [Agent Skills specification](https://agentskills.io/specification), not a proprietary agent runtime. The skills guide decision-making; they do not grant credentials or enforce permissions.
+This project is an upstream-based preview (v0.2.1). It uses the [Agent Skills specification](https://agentskills.io/specification), not a proprietary agent runtime. The skills guide decision-making; they do not grant credentials or enforce permissions.
 
 ## Skills
 | Skill | Use it for |
@@ -38,7 +38,9 @@ In a local sandbox with synthetic data, ask:
 - Local private knowledge belongs outside this repo. Never publish real secrets or internal infrastructure.
  
 ## Validation
-Run `python -m unittest discover -s tests -v` with Python 3 and PyYAML installed. Structural tests are automated; the behavioral evaluation cases are provided for future controlled model comparisons, not claimed to be executed. No production integration is tested.
+Run `python -m unittest discover -s tests -v` with Python 3 and PyYAML installed. Structural checks and executable SLO example regression tests are automated; the behavioral evaluation cases are provided for future controlled model comparisons, not claimed to be executed. No production integration is tested.
 
 ## License
 MIT. Includes adapted MIT-licensed material from [Matt Pocock's Skills](https://github.com/mattpocock/skills), [Superpowers](https://github.com/obra/superpowers), and [Jeffallan's Claude Skills](https://github.com/Jeffallan/claude-skills). See [DESIGN.md](DESIGN.md) and [UPSTREAM.json](UPSTREAM.json).
+
+[Review: v0.2.0 → v0.2.1](evals/REVIEW-2026-12-01.md)

@@ -16,7 +16,7 @@ For live systems, verify only within granted scope. Distinguish plan, test, depl
 
 **Core principle:** Evidence before claims, always.
 
-**Violating the letter of this rule is violating the spirit of this rule.**
+Distinguish evidence of configuration from evidence of impact.
 
 ## The Iron Law
 
@@ -39,7 +39,7 @@ BEFORE claiming any status or expressing satisfaction:
    - If YES: State claim WITH evidence
 5. ONLY THEN: Make the claim
 
-Skip any step = lying, not verifying
+If evidence cannot be obtained safely, report what remains unverified.
 ```
 
 ## Common Failures
@@ -56,7 +56,7 @@ Skip any step = lying, not verifying
 
 ## Red Flags - STOP
 
-- Using "should", "probably", "seems to"
+- Presenting unverified assumptions as success; uncertainty is appropriate when evidence is missing
 - Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
 - About to commit/push/PR without verification
 - Trusting agent success reports

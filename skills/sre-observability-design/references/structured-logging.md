@@ -2,6 +2,8 @@ Examples are illustrative; verify metric labels, units, cardinality, privacy, an
 
 # Structured Logging
 
+Use an allowlist of bounded fields. Redact nested authorization/cookie headers and error payloads at the application boundary. Do not log identifying fields, raw URLs or customer transaction details by default.
+
 ## Pino (Node.js)
 
 ```typescript
@@ -18,20 +20,12 @@ const logger = pino({
 // Structured logging
 logger.info({
   event: 'user.login',
-  userId: user.id,
-  ip: req.ip,
-  userAgent: req.headers['user-agent'],
   duration: Date.now() - start,
 });
 
 // Error logging with context
 logger.error({
   event: 'payment.failed',
-  error: err.message,
-  stack: err.stack,
-  orderId: order.id,
-  amount: order.total,
-  userId: user.id,
 });
 ```
 
@@ -41,7 +35,7 @@ logger.error({
 import { randomUUID } from 'crypto';
 
 app.use((req, res, next) => {
-  const requestId = req.headers['x-request-id'] || randomUUID();
+  const requestId = randomUUID(); // accept an inbound ID only from a trusted validated source
   const start = Date.now();
 
   res.setHeader('x-request-id', requestId);
@@ -51,12 +45,10 @@ app.use((req, res, next) => {
       event: 'http.request',
       requestId,
       method: req.method,
-      path: req.path,
+      route: req.route?.path ?? "unmatched",
       status: res.statusCode,
       duration: Date.now() - start,
-      userAgent: req.headers['user-agent'],
-      ip: req.ip,
-    });
+            });
   });
 
   next();
@@ -83,17 +75,12 @@ logger = structlog.get_logger()
 # Structured logging
 logger.info(
     "user.login",
-    user_id=user.id,
-    ip=request.client.host,
     duration=elapsed_time,
 )
 
 # Error logging
 logger.error(
     "payment.failed",
-    error=str(exc),
-    order_id=order.id,
-    amount=order.total,
 )
 ```
 
@@ -111,10 +98,10 @@ logger.error(
 
 ```typescript
 // Good: Structured fields
-logger.info({ event: 'order.created', orderId: '123', total: 99.99 });
+logger.info({ event: 'order.created', operation: 'create' });
 
 // Bad: String interpolation
-logger.info(`Order 123 created with total 99.99`);
+logger.info(`Order created`);
 
 // Good: Consistent event names
 logger.info({ event: 'user.registered' });
@@ -122,7 +109,7 @@ logger.info({ event: 'user.login' });
 logger.info({ event: 'user.logout' });
 
 // Good: Include correlation ID
-logger.info({ event: 'request.processed', requestId, userId });
+logger.info({ event: 'request.processed', requestId });
 ```
 
 ## Quick Reference
@@ -131,7 +118,7 @@ logger.info({ event: 'request.processed', requestId, userId });
 |-------|---------|
 | `event` | Event name |
 | `requestId` | Correlation ID |
-| `userId` | User context |
+| `route` | Normalized route template |
 | `duration` | Timing info |
 | `error` / `stack` | Error details |
 | `timestamp` | When (auto-added) |

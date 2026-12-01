@@ -78,6 +78,7 @@ Burn rate measures how fast you're consuming error budget.
 
 ```python
 from typing import NamedTuple
+from datetime import timedelta
 
 class BurnRateAlert(NamedTuple):
     """Multi-window burn rate alert configuration."""
@@ -107,7 +108,7 @@ class BurnRateAlert(NamedTuple):
 
 # Multi-window burn rate alerts (from Google SRE Workbook)
 BURN_RATE_ALERTS = [
-    # Fast burn: 2% budget in 1 hour = exhausted in 2 days
+    # Fast burn: 2% budget in 1 hour at approximately uniform traffic
     BurnRateAlert(
         window=timedelta(hours=1),
         burn_rate_threshold=14.4,  # 2% of 30d budget in 1h
@@ -127,10 +128,9 @@ BURN_RATE_ALERTS = [
     ),
 ]
 
-def check_burn_rate_alerts(slo_target: float, current_sli: float):
+def check_burn_rate_alerts(slo_target: float, sli_by_window: dict):
     """Check if any burn rate alerts should fire."""
     error_budget = 1 - slo_target
-    error_rate = 1 - current_sli
 
     alerts = []
     for alert_config in BURN_RATE_ALERTS:
@@ -221,10 +221,12 @@ class ErrorBudgetCalculator:
         Returns:
             dict: Budget status including remaining budget, burn rate, etc.
         """
+        if not 0 <= good_events <= total_events:
+            raise ValueError("Invalid event counts")
         if total_events == 0:
-            sli = 1.0
-        else:
-            sli = good_events / total_events
+            return {"sli": None, "compliant": None, "burn_rate": None,
+                    "good_events": good_events, "total_events": total_events}
+        sli = good_events / total_events
 
         budget_used = 1 - sli
         budget_remaining = self.total_budget - budget_used
@@ -236,12 +238,8 @@ class ErrorBudgetCalculator:
         # Calculate burn rate
         burn_rate = budget_used / self.total_budget if self.total_budget > 0 else 0
 
-        # Estimate time to exhaustion at current rate
-        if burn_rate > 0:
-            days_to_exhaustion = budget_remaining / budget_used * self.window_days
-        else:
-            days_to_exhaustion = float('inf')
-
+        # A wall-clock exhaustion ETA requires an explicit traffic forecast
+        # and rolling-window assumptions; do not infer it from these counts.
         return {
             'sli': sli,
             'slo_target': self.slo_target,
@@ -251,7 +249,6 @@ class ErrorBudgetCalculator:
             'budget_remaining': budget_remaining,
             'budget_remaining_pct': budget_remaining_pct,
             'burn_rate': burn_rate,
-            'days_to_exhaustion': days_to_exhaustion,
             'good_events': good_events,
             'total_events': total_events,
         }
@@ -266,7 +263,7 @@ status = calc.calculate_budget_status(
 print(f"SLI: {status['sli']:.4f}")
 print(f"Compliant: {status['compliant']}")
 print(f"Budget remaining: {status['budget_remaining_pct']:.1f}%")
-print(f"Days to exhaustion: {status['days_to_exhaustion']:.1f}")
+
 ```
 
 ## Prometheus Queries for Error Budgets
@@ -309,7 +306,7 @@ def should_deploy(
     change_risk: str,  # 'low', 'medium', 'high'
     business_priority: str,  # 'low', 'medium', 'high', 'critical'
 ) -> tuple[bool, str]:
-    """Decide if deployment should proceed.
+    """Illustrative decision recommendation only; never authorizes deployment.
 
     Returns:
         tuple: (should_deploy, reason)
@@ -332,7 +329,7 @@ def should_deploy(
     if budget_remaining < 0.75:
         if change_risk == 'high' and business_priority == 'low':
             return False, "High risk, low priority with warning budget"
-        return True, "Approved with enhanced review"
+        return True, "Recommend enhanced review; separate authorization required"
 
     # Budget healthy (>75%)
     return True, "Normal operations, budget healthy"

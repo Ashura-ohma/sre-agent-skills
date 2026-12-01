@@ -34,7 +34,7 @@ const tracer = trace.getTracer('my-service');
 
 async function processOrder(orderId: string) {
   return tracer.startActiveSpan('processOrder', async (span) => {
-    span.setAttribute('order.id', orderId);
+    span.setAttribute('operation.type', 'order-save');
 
     try {
       // Child span for database
@@ -103,7 +103,7 @@ tracer = trace.get_tracer(__name__)
 
 def process_order(order_id: str):
     with tracer.start_as_current_span("process_order") as span:
-        span.set_attribute("order.id", order_id)
+        span.set_attribute("operation.type", "order-save")
         # ... process order
 ```
 
