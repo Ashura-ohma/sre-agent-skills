@@ -33,3 +33,5 @@ Use a longer window or a separately justified absolute error-count signal for lo
 | Counter restart | increase handles resets; validate scrape gaps and aggregation |
 
 Verify with actual promtool rules tests before deployment; these examples are not a live rule.
+
+The [rule fixture](rule-tests/rules.yml) and [test data](rule-tests/tests.yml) implement this example in executable Prometheus form. From the containing directory, run `promtool check rules rules.yml` and `promtool test rules tests.yml`. The repository CI runs these against a pinned Prometheus version. The rules are intentionally static fictional examples, not a deployable policy for arbitrary environments.

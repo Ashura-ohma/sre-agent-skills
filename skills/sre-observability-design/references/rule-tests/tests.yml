@@ -1,0 +1,81 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  - name: sustained errors versus sparse errors and no traffic
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="busy",status="200"}'
+        values: '0+18x12'
+      - series: 'http_requests_total{service="busy",status="500"}'
+        values: '0+2x12'
+      - series: 'http_requests_total{service="sparse",status="200"}'
+        values: '0+1x12'
+      - series: 'http_requests_total{service="sparse",status="500"}'
+        values: '0+1x12'
+      - series: 'http_requests_total{service="idle",status="200"}'
+        values: '0+0x12'
+      - series: 'http_requests_total{service="idle",status="500"}'
+        values: '0+0x12'
+      - series: 'up{job="checkout",instance="demo:8080"}'
+        values: '1+0x12'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DemoHighErrorRatio
+        exp_alerts:
+          - exp_labels:
+              service: busy
+              severity: warning
+      - eval_time: 10m
+        alertname: DemoTelemetryMissing
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: DemoScrapeFailed
+        exp_alerts: []
+  - name: present failed scrape is not missing
+    interval: 1m
+    input_series:
+      - series: 'up{job="checkout",instance="demo:8080"}'
+        values: '0+0x12'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DemoScrapeFailed
+        exp_alerts:
+          - exp_labels:
+              job: checkout
+              instance: demo:8080
+              severity: warning
+      - eval_time: 10m
+        alertname: DemoTelemetryMissing
+        exp_alerts: []
+  - name: target disappears from discovery
+    interval: 1m
+    input_series:
+      - series: 'up{job="checkout",instance="demo:8080"}'
+        values: '1 1 stale _ _ _ _ _ _ _ _ _ _'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DemoTelemetryMissing
+        exp_alerts:
+          - exp_labels:
+              job: checkout
+              severity: warning
+      - eval_time: 10m
+        alertname: DemoScrapeFailed
+        exp_alerts: []
+  - name: counter resets do not produce false negative
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="reset",status="200"}'
+        values: '0+18x6 0+18x6'
+      - series: 'http_requests_total{service="reset",status="500"}'
+        values: '0+2x6 0+2x6'
+      - series: 'up{job="checkout",instance="demo:8080"}'
+        values: '1+0x14'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: DemoHighErrorRatio
+        exp_alerts:
+          - exp_labels:
+              service: reset
+              severity: warning

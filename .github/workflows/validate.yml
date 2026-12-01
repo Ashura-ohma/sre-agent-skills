@@ -12,3 +12,19 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.3
       - run: python -m unittest discover -s tests -v
+      - name: Validate synthetic Prometheus alerts
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=prometheus-3.5.0.linux-amd64.tar.gz
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 2 -o "$archive" "https://github.com/prometheus/prometheus/releases/download/v3.5.0/$archive"
+          echo "e811827af26d822afb09a4f28314f61b618b12cff5369835a67f674d8b46f39a  $archive" | sha256sum -c -
+          tar -xzf "$archive" prometheus-3.5.0.linux-amd64/promtool
+          tool="$RUNNER_TEMP/prometheus-3.5.0.linux-amd64/promtool"
+          cd "$GITHUB_WORKSPACE/skills/sre-observability-design/references/rule-tests"
+          "$tool" check rules rules.yml
+          "$tool" test rules tests.yml
+          cd "$GITHUB_WORKSPACE"
+          python -c 'import pathlib,re; p=pathlib.Path("skills/sre-slo-engineering/references/burn-rate-examples.md"); print(re.search(r"```yaml\n(.*?)\n```", p.read_text(), re.S).group(1))' > "$RUNNER_TEMP/slo-rules.yml"
+          "$tool" check rules "$RUNNER_TEMP/slo-rules.yml"

@@ -1,0 +1,26 @@
+groups:
+  - name: synthetic-checkout
+    interval: 1m
+    rules:
+      - alert: DemoHighErrorRatio
+        expr: |
+          (
+            sum by (service) (increase(http_requests_total{status=~"5.."}[5m]))
+            /
+            sum by (service) (increase(http_requests_total[5m]))
+          ) > 0.05
+          and on (service)
+          sum by (service) (increase(http_requests_total[5m])) >= 30
+        for: 2m
+        labels:
+          severity: warning
+      - alert: DemoScrapeFailed
+        expr: up{job="checkout"} == 0
+        for: 2m
+        labels:
+          severity: warning
+      - alert: DemoTelemetryMissing
+        expr: absent_over_time(up{job="checkout"}[5m])
+        for: 2m
+        labels:
+          severity: warning

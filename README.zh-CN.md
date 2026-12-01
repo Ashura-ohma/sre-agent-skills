@@ -23,8 +23,10 @@
 
 技能不等于权限控制。生产变更需要独立授权和真实环境的访问控制。本项目仅提供分析、方案和验证指导，不自动修改生产系统。
 
-v0.2.1 预览版：提供静态结构测试、SLO 示例回归测试和待执行模型评测案例。不声称已通过真实生产环境测试。
+v0.2.2 预览版：提供静态结构测试、SLO 示例回归测试和待执行模型评测案例。不声称已通过真实生产环境测试。
 
 此版直接引入三个上游项目的实际文件，并修改不适合 SRE 的部分。详见 [上游来源](UPSTREAM.json) 和 [设计与致谢](DESIGN.md)。
 
 [Review: v0.2.0 → v0.2.1](evals/REVIEW-2026-12-01.md)
+
+[Second evaluation iteration](evals/ITERATION-2026-12-01.md) · [Routing cases](evals/routing-cases.json)

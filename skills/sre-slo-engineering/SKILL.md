@@ -27,6 +27,7 @@ Load detailed guidance based on context:
 |-------|-----------|-----------|
 | SLO/SLI | `references/slo-sli-management.md` | Defining SLOs, calculating error budgets |
 | Error Budgets | `references/error-budget-policy.md` | Managing budgets, burn rates, policies |
+| Burn-rate examples | `references/burn-rate-examples.md` | Multi-window service-scoped alerts and golden-signal queries |
 
 ## Constraints
 
@@ -34,7 +35,7 @@ Load detailed guidance based on context:
 - Define quantitative SLOs (e.g., 99.9% availability)
 - Calculate error budgets from SLO targets
 - Monitor golden signals (latency, traffic, errors, saturation)
-- Write blameless postmortems for all incidents
+- Review postmortems when incident history is relevant
 - Measure toil and track reduction progress
 - Prioritize reversible toil reduction; propose automation for operator review
 - Review failure scenarios using tabletop exercises and isolated tests
@@ -43,7 +44,7 @@ Load detailed guidance based on context:
 ### MUST NOT DO
 - Set SLOs without user impact justification
 - Alert on symptoms without actionable runbooks
-- Tolerate >50% toil without automation plan
+- Treat a fixed toil percentage as a universal target; agree on local capacity goals
 - Skip postmortems or assign blame
 - Bypass deliberate human approval for consequential operations
 - Deploy without capacity planning
@@ -71,71 +72,6 @@ When implementing SRE practices, provide:
 # Example: 10M requests/month → 10,000 error budget requests
 # If 5,000 errors consumed in week 1 → 50% budget burned in 25% of window
 # → Trigger error budget policy: freeze non-critical releases
-```
-
-### Prometheus SLO Alerting Rule (Multiwindow Burn Rate)
-
-Examples assume a 99.9% request-based SLO, a 30-day window, and roughly uniform traffic. Derive thresholds from budget fraction × SLO window / alert window; multiply by (1-SLO) for error-ratio thresholds. Scope both numerator and denominator consistently; use separate telemetry absence and low-volume policies. The medium example below needs a short-window confirmation before live use.
-
-```yaml
-groups:
-  - name: slo_availability
-    rules:
-      # Fast burn: 2% budget in 1h (14.4x burn rate)
-      - alert: HighErrorBudgetBurn
-        expr: |
-          (
-            sum(rate(http_requests_total{status=~"5.."}[1h]))
-            /
-            sum(rate(http_requests_total[1h]))
-          ) > 0.014400
-          and
-          (
-            sum(rate(http_requests_total{status=~"5.."}[5m]))
-            /
-            sum(rate(http_requests_total[5m]))
-          ) > 0.014400
-        for: 2m
-        labels:
-          severity: critical
-        annotations:
-          summary: "High error budget burn rate detected"
-          runbook: "https://wiki.internal/runbooks/high-error-burn"
-
-      # Medium burn: 5% budget in 6h (6x burn rate)
-      - alert: SlowErrorBudgetBurn
-        expr: |
-          (
-            sum(rate(http_requests_total{status=~"5.."}[6h]))
-            /
-            sum(rate(http_requests_total[6h]))
-          ) > 0.006
-        for: 15m
-        labels:
-          severity: warning
-        annotations:
-          summary: "Sustained error budget consumption"
-          runbook: "https://wiki.internal/runbooks/slow-error-burn"
-```
-
-### PromQL Golden Signal Queries
-
-```promql
-# Latency — 99th percentile request duration
-histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))
-
-# Traffic — requests per second by service
-sum(rate(http_requests_total[5m])) by (service)
-
-# Errors — error rate ratio
-sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
-  /
-sum(rate(http_requests_total[5m])) by (service)
-
-# Saturation — CPU throttling ratio
-sum(rate(container_cpu_cfs_throttled_seconds_total[5m])) by (pod)
-  /
-sum(rate(container_cpu_cfs_periods_total[5m])) by (pod)
 ```
 
 Upstream source maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
