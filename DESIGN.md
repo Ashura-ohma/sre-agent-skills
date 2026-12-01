@@ -11,3 +11,5 @@ Changes: removed example load tests and automatic restarts; fixed high-cardinali
 Next: real baseline vs adapted behavior evaluation using synthetic cases, not a claim of superiority.
 
 See the [regression review](evals/REVIEW-2026-12-01.md) for v0.2.1 fixes and limitations.
+
+The 0.3.0 domain expansion combines overlapping PostgreSQL and general database optimization into one entrypoint; combines writing-plans and grill-with-docs into planning. See [expansion review](evals/EXPANSION-2026-12-01.md).

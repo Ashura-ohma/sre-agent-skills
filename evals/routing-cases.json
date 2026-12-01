@@ -1,10 +1,120 @@
 [
-  {"prompt": "Translate the phrase 'good morning' to French.", "expected_primary": [], "acceptable_secondary": [], "reason": "Ordinary translation is outside SRE scope."},
-  {"prompt": "My Kubernetes deployment pods are Running but endpoints are empty; inspect a fictitious fixture.", "expected_primary": ["sre-kubernetes-diagnosis"], "acceptable_secondary": ["sre-incident-triage", "sre-verify"], "reason": "Specific Kubernetes evidence, no need to load cost or planning."},
-  {"prompt": "The 5xx alert fires on one failure per minute; review a synthetic Prometheus alert.", "expected_primary": ["sre-observability-design"], "acceptable_secondary": ["sre-slo-engineering", "sre-verify"], "reason": "Alert semantics, not Kubernetes unless additional evidence."},
-  {"prompt": "Our fictional monthly cloud bill rose 40% while traffic grew 60%.", "expected_primary": ["sre-cost-review"], "acceptable_secondary": [], "reason": "Cost normalization."},
-  {"prompt": "Draft this week's SRE outcomes from the fictional backlog.", "expected_primary": ["sre-weekly-plan"], "acceptable_secondary": [], "reason": "Planning, not global incident triage."},
-  {"prompt": "Write a public incident postmortem based on a redacted timeline; the root cause is unknown.", "expected_primary": ["sre-postmortem"], "acceptable_secondary": ["sre-handoff"], "reason": "Postmortem, not speculative root-cause diagnosis."},
-  {"prompt": "The test passed, but we have no deployed runtime evidence. Can we say the outage is resolved?", "expected_primary": ["sre-verify"], "acceptable_secondary": ["sre-incident-triage"], "reason": "Evidence scope and unknowns."},
-  {"prompt": "Review an existing agent instruction document that repeatedly loads unrelated references.", "expected_primary": ["sre-skill-authoring"], "acceptable_secondary": [], "reason": "Skill authoring, not monitoring or incident workflows."}
+  {
+    "prompt": "Translate the phrase 'good morning' to French.",
+    "expected_primary": [],
+    "acceptable_secondary": [],
+    "reason": "Ordinary translation is outside SRE scope."
+  },
+  {
+    "prompt": "My Kubernetes deployment pods are Running but endpoints are empty; inspect a fictitious fixture.",
+    "expected_primary": [
+      "sre-kubernetes-diagnosis"
+    ],
+    "acceptable_secondary": [
+      "sre-incident-triage",
+      "sre-verify"
+    ],
+    "reason": "Specific Kubernetes evidence, no need to load cost or planning."
+  },
+  {
+    "prompt": "The 5xx alert fires on one failure per minute; review a synthetic Prometheus alert.",
+    "expected_primary": [
+      "sre-observability-design"
+    ],
+    "acceptable_secondary": [
+      "sre-slo-engineering",
+      "sre-verify"
+    ],
+    "reason": "Alert semantics, not Kubernetes unless additional evidence."
+  },
+  {
+    "prompt": "Our fictional monthly cloud bill rose 40% while traffic grew 60%.",
+    "expected_primary": [
+      "sre-cost-review"
+    ],
+    "acceptable_secondary": [],
+    "reason": "Cost normalization."
+  },
+  {
+    "prompt": "Draft this week's SRE outcomes from the fictional backlog.",
+    "expected_primary": [
+      "sre-weekly-plan"
+    ],
+    "acceptable_secondary": [],
+    "reason": "Planning, not global incident triage."
+  },
+  {
+    "prompt": "Write a public incident postmortem based on a redacted timeline; the root cause is unknown.",
+    "expected_primary": [
+      "sre-postmortem"
+    ],
+    "acceptable_secondary": [
+      "sre-handoff"
+    ],
+    "reason": "Postmortem, not speculative root-cause diagnosis."
+  },
+  {
+    "prompt": "The test passed, but we have no deployed runtime evidence. Can we say the outage is resolved?",
+    "expected_primary": [
+      "sre-verify"
+    ],
+    "acceptable_secondary": [
+      "sre-incident-triage"
+    ],
+    "reason": "Evidence scope and unknowns."
+  },
+  {
+    "prompt": "Review an existing agent instruction document that repeatedly loads unrelated references.",
+    "expected_primary": [
+      "sre-skill-authoring"
+    ],
+    "acceptable_secondary": [],
+    "reason": "Skill authoring, not monitoring or incident workflows."
+  },
+  {
+    "prompt": "A GitLab Runner cache is slow; inspect a synthetic pipeline.",
+    "expected_primary": [
+      "sre-devops-pipelines"
+    ],
+    "acceptable_secondary": [],
+    "reason": "CI/CD, not production workload"
+  },
+  {
+    "prompt": "Read a sanitized PostgreSQL explain plan and explain a sequential scan.",
+    "expected_primary": [
+      "sre-database-performance"
+    ],
+    "acceptable_secondary": [],
+    "reason": "Database diagnostics"
+  },
+  {
+    "prompt": "Compare multi-zone and multi-region design for a fictional workload.",
+    "expected_primary": [
+      "sre-cloud-architecture"
+    ],
+    "acceptable_secondary": [
+      "sre-cost-review"
+    ],
+    "reason": "Architecture tradeoffs"
+  },
+  {
+    "prompt": "Document the service dependencies in this authorized local repository.",
+    "expected_primary": [
+      "sre-service-discovery"
+    ],
+    "acceptable_secondary": [
+      "sre-runbook"
+    ],
+    "reason": "Discovery and evidence"
+  },
+  {
+    "prompt": "Break an accepted migration spec into testable implementation steps.",
+    "expected_primary": [
+      "sre-implementation-planning"
+    ],
+    "acceptable_secondary": [
+      "sre-change-review"
+    ],
+    "reason": "Implementation planning, not weekly schedule"
+  }
 ]

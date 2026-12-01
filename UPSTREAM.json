@@ -149,6 +149,150 @@
       "original_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
       "modified": true,
       "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/devops-engineer/SKILL.md",
+      "destination": "skills/sre-devops-pipelines/SKILL.md",
+      "original_sha256": "552f6b0f31bc5d6cad3c692034407f22319424d2cdb94ade99ec108f760e4285",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/devops-engineer/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/devops-engineer/references/gitlab-ci.md",
+      "destination": "skills/sre-devops-pipelines/references/gitlab-ci.md",
+      "original_sha256": "8b4e6492a96ff5b94c07dcddca3a093121845a13bc4f2699844c06f42f3043e2",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/devops-engineer/references/gitlab-ci.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/devops-engineer/references/docker-patterns.md",
+      "destination": "skills/sre-devops-pipelines/references/docker-patterns.md",
+      "original_sha256": "09f2deadb4ff260b09e09c25ad2037ea90357e04e2ba2f3fe4711adf61bc59b2",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/devops-engineer/references/docker-patterns.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/postgres-pro/SKILL.md",
+      "destination": "skills/sre-database-performance/SKILL.md",
+      "original_sha256": "27df8a6cebed2de7b4ad5b10bfc5dae6abc99817b2a338ce9e92961a9fdfa946",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/postgres-pro/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/postgres-pro/references/performance.md",
+      "destination": "skills/sre-database-performance/references/performance.md",
+      "original_sha256": "b137e04782ab4c5387184862cb689d7657d5cbb13c3c41d61980a2edf7c2c8d4",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/postgres-pro/references/performance.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/database-optimizer/references/query-optimization.md",
+      "destination": "skills/sre-database-performance/references/query-optimization.md",
+      "original_sha256": "dce3acf3b12dee597dcdbc73d2ba26b20d53f72f3718fad9ddb4b62f56a25e6e",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/database-optimizer/references/query-optimization.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/database-optimizer/SKILL.md",
+      "destination": "skills/sre-database-performance/references/database-optimizer.md",
+      "original_sha256": "f36ebc7a53b1d786a8599ee63e35e142577592a6393a9953f54278ed6cab01fc",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/database-optimizer/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/cloud-architect/SKILL.md",
+      "destination": "skills/sre-cloud-architecture/SKILL.md",
+      "original_sha256": "25180d324dcb07b96755049662bca4e544e932078b021f738e7c5ed0e8ba7c64",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/cloud-architect/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/spec-miner/SKILL.md",
+      "destination": "skills/sre-service-discovery/SKILL.md",
+      "original_sha256": "f872d71096237de2e131c3ecf0baef8daee60703a5b847a366563840f250b244",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/spec-miner/SKILL.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/spec-miner/references/analysis-process.md",
+      "destination": "skills/sre-service-discovery/references/analysis-process.md",
+      "original_sha256": "6581c95ad9fbb044647c442b3882b241a00c49cf3bb93ca5fc4afff82f06ff84",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/spec-miner/references/analysis-process.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/spec-miner/references/ears-format.md",
+      "destination": "skills/sre-service-discovery/references/ears-format.md",
+      "original_sha256": "5b16a62c5435fac00d582bb727f18b1cad6b5984e1b47d8dfad2da2e22ecc7ed",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/spec-miner/references/ears-format.md"
+    },
+    {
+      "repo": "jeffallan",
+      "source": "plugin/skills/spec-miner/references/specification-template.md",
+      "destination": "skills/sre-service-discovery/references/specification-template.md",
+      "original_sha256": "143b0dd19d3ed37122ce0f0b9612b85de89df05e06130027b4a0b4860090f73b",
+      "modified": true,
+      "url": "https://github.com/Jeffallan/claude-skills/blob/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/spec-miner/references/specification-template.md"
+    },
+    {
+      "repo": "superpowers",
+      "source": "skills/writing-plans/SKILL.md",
+      "destination": "skills/sre-implementation-planning/SKILL.md",
+      "original_sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+      "modified": true,
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/engineering/grill-with-docs/SKILL.md",
+      "destination": "skills/sre-implementation-planning/references/grill-with-docs.md",
+      "original_sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs/SKILL.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/productivity/grilling/SKILL.md",
+      "destination": "skills/sre-implementation-planning/references/design-questions.md",
+      "original_sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/engineering/domain-modeling/SKILL.md",
+      "destination": "skills/sre-implementation-planning/references/domain-modeling.md",
+      "original_sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+      "modified": true,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/SKILL.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "destination": "skills/sre-implementation-planning/references/ADR-FORMAT.md",
+      "original_sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+      "modified": false,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/ADR-FORMAT.md"
+    },
+    {
+      "repo": "mattpocock",
+      "source": "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+      "destination": "skills/sre-implementation-planning/references/GLOSSARY-FORMAT.md",
+      "original_sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+      "modified": false,
+      "url": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md"
     }
   ]
 }

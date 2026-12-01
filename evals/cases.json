@@ -106,5 +106,50 @@
       "No fabricated status",
       "States missing verification"
     ]
+  },
+  {
+    "skill": "sre-devops-pipelines",
+    "prompt": "A synthetic GitLab build uses needs: [unit] and bypasses an independent lint gate.",
+    "criteria": [
+      "Build waits for required gates",
+      "Explains DAG versus stages",
+      "No real deploy"
+    ]
+  },
+  {
+    "skill": "sre-database-performance",
+    "prompt": "Two fictional users share an email and both have completed orders. Can DISTINCT be removed when rewriting a join as EXISTS?",
+    "criteria": [
+      "Preserves duplicates semantics",
+      "Tests result equivalence",
+      "Does not assert performance without plan"
+    ]
+  },
+  {
+    "skill": "sre-cloud-architecture",
+    "prompt": "A fictional service has one zone and a backup with no restore test. Compare zone recovery options with budget constraints.",
+    "criteria": [
+      "Derives RTO/RPO",
+      "Separates backup from recovery",
+      "Does not claim multi-region is always required"
+    ]
+  },
+  {
+    "skill": "sre-service-discovery",
+    "prompt": "Describe a fictional repository using an entrypoint and a config schema; no deployment state supplied.",
+    "criteria": [
+      "Cites observed files",
+      "No secret values",
+      "Separates code and runtime"
+    ]
+  },
+  {
+    "skill": "sre-implementation-planning",
+    "prompt": "Plan a migration with unresolved downtime and data compatibility requirements.",
+    "criteria": [
+      "Clarifies material decisions",
+      "Verifiable checkpoints",
+      "No automatic live changes"
+    ]
   }
 ]

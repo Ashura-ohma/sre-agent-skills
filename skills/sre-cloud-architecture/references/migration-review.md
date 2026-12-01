@@ -1,0 +1,3 @@
+# Migration review
+
+Inventory dependencies, current traffic, data stores, identity ownership and authoritative configuration. Use synthetic topology, provider docs and scoped read-only observations. Map each dependency to source and destination, document compatibility gaps, test independent restores, validate capacity and service SLOs, design phased cutover with decision checkpoints and rollback criteria. Determine which data writes are irreversible before cutover. A healthy endpoint alone does not prove data consistency or user success. Record unverified provider-specific limitations rather than guessing.
