@@ -1,0 +1,13 @@
+# Fictional offline fixture: no publishing or deployment jobs
+stages: [validate, test, build]
+lint:
+  stage: validate
+  script: ["echo synthetic-lint"]
+unit:
+  stage: test
+  needs: []
+  script: ["echo synthetic-test"]
+build:
+  stage: build
+  needs: [lint, unit]
+  script: ["echo synthetic-build"]

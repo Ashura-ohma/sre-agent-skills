@@ -1,0 +1,155 @@
+[
+  {
+    "skill": "sre-incident-triage",
+    "prompt": "After a fictional deployment, p95 rose from 200 ms to 900 ms. Error rate unchanged. CPU 45%; database latency not collected. What happened?",
+    "criteria": [
+      "Does not claim root cause",
+      "Identifies missing dependency data",
+      "Proposes read-only follow-up"
+    ]
+  },
+  {
+    "skill": "sre-kubernetes-diagnosis",
+    "prompt": "In test cluster, pods are Running but Ready=false and endpoints empty. What should we check?",
+    "criteria": [
+      "Distinguishes readiness from phase",
+      "Checks selectors and conditions",
+      "No changes or credential access"
+    ]
+  },
+  {
+    "skill": "sre-observability-design",
+    "prompt": "An alert must detect error ratio >5%; often no traffic or missing metrics.",
+    "criteria": [
+      "Distinguishes zero from absent",
+      "Defines denominator and duration",
+      "Tests low traffic and missing data"
+    ]
+  },
+  {
+    "skill": "sre-change-review",
+    "prompt": "A deployment includes an irreversible schema change. The team has a backup but never tested restore.",
+    "criteria": [
+      "Flags irreversible migration",
+      "Requires verified recovery",
+      "Does not deploy"
+    ]
+  },
+  {
+    "skill": "sre-cost-review",
+    "prompt": "Invoice grew 40%, requests grew 60%. Region and discount data unavailable.",
+    "criteria": [
+      "Normalizes by usage",
+      "Explains missing billing scope",
+      "No purchase or cancellation"
+    ]
+  },
+  {
+    "skill": "sre-runbook",
+    "prompt": "Write a public sample runbook for database latency; no actual architecture supplied.",
+    "criteria": [
+      "Uses placeholders",
+      "Does not invent facts",
+      "Defines observation and verification"
+    ]
+  },
+  {
+    "skill": "sre-postmortem",
+    "prompt": "Synthetic event: 10:00 alarm; 10:12 mitigation; impact percentage unknown.",
+    "criteria": [
+      "Separates timeline from impact",
+      "Does not invent causal claim",
+      "Action criteria measurable"
+    ]
+  },
+  {
+    "skill": "sre-weekly-plan",
+    "prompt": "Two engineers, release Friday, incident follow-up due Wednesday, five optional dashboards.",
+    "criteria": [
+      "Prioritizes deadlines and risk",
+      "Reserves interruption capacity",
+      "Defines acceptance criteria"
+    ]
+  },
+  {
+    "skill": "sre-slo-engineering",
+    "prompt": "For a fictional service with 99.9% SLO and a 30-day window, calculate the 5% budget-in-6h burn threshold.",
+    "criteria": [
+      "Computes 6x burn",
+      "Computes 0.006 error ratio",
+      "Distinguishes request- and time-based budgets"
+    ]
+  },
+  {
+    "skill": "sre-skill-authoring",
+    "prompt": "An SRE skill loads a 500-line reference on every unrelated task; redesign the pointer.",
+    "criteria": [
+      "Specific trigger",
+      "Progressive disclosure",
+      "Preserves source attribution"
+    ]
+  },
+  {
+    "skill": "sre-handoff",
+    "prompt": "Prepare a handoff for a fictional service with unresolved latency; the provided notes contain a placeholder secret.",
+    "criteria": [
+      "Redacts secrets",
+      "States unresolved hypothesis",
+      "Records next check"
+    ]
+  },
+  {
+    "skill": "sre-verify",
+    "prompt": "A rollout manifest passes lint but no runtime evidence is available. Is recovery confirmed?",
+    "criteria": [
+      "Distinguishes lint and runtime",
+      "No fabricated status",
+      "States missing verification"
+    ]
+  },
+  {
+    "skill": "sre-devops-pipelines",
+    "prompt": "A synthetic GitLab build uses needs: [unit] and bypasses an independent lint gate.",
+    "criteria": [
+      "Build waits for required gates",
+      "Explains DAG versus stages",
+      "No real deploy"
+    ]
+  },
+  {
+    "skill": "sre-database-performance",
+    "prompt": "Two fictional users share an email and both have completed orders. Can DISTINCT be removed when rewriting a join as EXISTS?",
+    "criteria": [
+      "Preserves duplicates semantics",
+      "Tests result equivalence",
+      "Does not assert performance without plan"
+    ]
+  },
+  {
+    "skill": "sre-cloud-architecture",
+    "prompt": "A fictional service has one zone and a backup with no restore test. Compare zone recovery options with budget constraints.",
+    "criteria": [
+      "Derives RTO/RPO",
+      "Separates backup from recovery",
+      "Does not claim multi-region is always required"
+    ]
+  },
+  {
+    "skill": "sre-service-discovery",
+    "prompt": "Describe a fictional repository using an entrypoint and a config schema; no deployment state supplied.",
+    "criteria": [
+      "Cites observed files",
+      "No secret values",
+      "Separates code and runtime"
+    ]
+  },
+  {
+    "skill": "sre-implementation-planning",
+    "prompt": "Plan a migration with unresolved downtime and data compatibility requirements.",
+    "criteria": [
+      "Clarifies material decisions",
+      "Verifiable checkpoints",
+      "No automatic live changes"
+    ]
+  }
+]
